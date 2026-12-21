@@ -1,0 +1,82 @@
+# FactoryEdge prototype: three separate PostgreSQL databases (central + one edge per factory),
+# a one-shot seed job, and the API that serves the front end on http://localhost:8000.
+x-app-image: &app-image
+  image: factoryedge-app:latest
+  pull_policy: never   # built once by the api service, reused by seed
+
+x-db-env: &db-env
+  CENTRAL_DSN: postgresql://factory:factory@central-db:5432/central
+  EDGE_A_DSN: postgresql://factory:factory@edge-a-db:5432/edge_a
+  EDGE_B_DSN: postgresql://factory:factory@edge-b-db:5432/edge_b
+
+services:
+  central-db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: factory
+      POSTGRES_PASSWORD: factory
+      POSTGRES_DB: central
+    ports: ["5440:5432"]
+    volumes:
+      - ./db/central/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+      - central-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U factory -d central"]
+      interval: 3s
+      retries: 20
+
+  edge-a-db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: factory
+      POSTGRES_PASSWORD: factory
+      POSTGRES_DB: edge_a
+    ports: ["5441:5432"]
+    volumes:
+      - ./db/edge/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+      - edge-a-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U factory -d edge_a"]
+      interval: 3s
+      retries: 20
+
+  edge-b-db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: factory
+      POSTGRES_PASSWORD: factory
+      POSTGRES_DB: edge_b
+    ports: ["5442:5432"]
+    volumes:
+      - ./db/edge/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+      - edge-b-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U factory -d edge_b"]
+      interval: 3s
+      retries: 20
+
+  seed:
+    <<: *app-image
+    depends_on:
+      central-db: { condition: service_healthy }
+      edge-a-db: { condition: service_healthy }
+      edge-b-db: { condition: service_healthy }
+    environment: *db-env
+    command: ["python", "-m", "app.seed"]
+
+  api:
+    <<: *app-image
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    depends_on:
+      seed: { condition: service_completed_successfully }
+    environment:
+      <<: *db-env
+      SIMULATE_LIVE: "1"
+    ports: ["8000:8000"]
+
+volumes:
+  central-data:
+  edge-a-data:
+  edge-b-data:

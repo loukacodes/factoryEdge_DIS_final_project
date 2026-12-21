@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="800" viewBox="0 0 1500 800" font-family="Helvetica, Arial, sans-serif">
+<rect width="1500" height="800" fill="#f4f5f7"/>
+<text x="750" y="38" text-anchor="middle" font-size="24" font-weight="700">FactoryEdge: how the factories, lines and data connect</text>
+<text x="750" y="60" text-anchor="middle" font-size="13" fill="#555">Black arrows = product along the line · Blue = counts up to head office · Grey dashed = master data pushed down</text>
+<rect x="40" y="80" width="850" height="330" rx="10" fill="#fff" stroke="#7a8190" stroke-width="2"/>
+<text x="465.0" y="104" text-anchor="middle" font-size="18" font-weight="700">Factory A · Lahti · cable chain</text>
+<rect x="60" y="150" width="150" height="90" rx="10" fill="#e8eefc" stroke="#3558a6" stroke-width="2"/>
+<text x="135.0" y="174" text-anchor="middle" font-size="16" font-weight="700">A-L1</text>
+<text x="135.0" y="194" text-anchor="middle" font-size="13" fill="#333">Copper drawing</text>
+<rect x="285" y="150" width="150" height="90" rx="10" fill="#e8eefc" stroke="#3558a6" stroke-width="2"/>
+<text x="360.0" y="174" text-anchor="middle" font-size="16" font-weight="700">A-L2</text>
+<text x="360.0" y="194" text-anchor="middle" font-size="13" fill="#333">Insulation extrusion</text>
+<rect x="510" y="150" width="150" height="90" rx="10" fill="#e8eefc" stroke="#3558a6" stroke-width="2"/>
+<text x="585.0" y="174" text-anchor="middle" font-size="16" font-weight="700">A-L3</text>
+<text x="585.0" y="194" text-anchor="middle" font-size="13" fill="#333">Cable assembly</text>
+<rect x="735" y="150" width="150" height="90" rx="10" fill="#e8eefc" stroke="#3558a6" stroke-width="2"/>
+<text x="810.0" y="174" text-anchor="middle" font-size="16" font-weight="700">A-L4</text>
+<text x="810.0" y="194" text-anchor="middle" font-size="13" fill="#333">Coil packing</text>
+<line x1="210" y1="195" x2="285" y2="195" stroke="#111" stroke-width="2"/>
+<polygon points="285,195 274.0,189.0 274.0,201.0" fill="#111"/>
+<text x="247.5" y="186" text-anchor="middle" font-size="11" fill="#111">wire</text>
+<line x1="435" y1="195" x2="510" y2="195" stroke="#111" stroke-width="2"/>
+<polygon points="510,195 499.0,189.0 499.0,201.0" fill="#111"/>
+<text x="472.5" y="186" text-anchor="middle" font-size="11" fill="#111">cores</text>
+<line x1="660" y1="195" x2="735" y2="195" stroke="#111" stroke-width="2"/>
+<polygon points="735,195 724.0,189.0 724.0,201.0" fill="#111"/>
+<text x="697.5" y="186" text-anchor="middle" font-size="11" fill="#111">cable</text>
+<polyline points="135,240 135,262 585,262 585,242" fill="none" stroke="#111" stroke-width="2" stroke-dasharray="7 5"/>
+<polygon points="585,242 579.0,253.0 591.0,253.0" fill="#111"/>
+<text x="360" y="280" text-anchor="middle" font-size="12" fill="#333">Line 1 wire also feeds Line 3 (a cable needs wire and cores)</text>
+<rect x="60" y="300" width="810" height="40" rx="10" fill="#fff7e0" stroke="#c98a00" stroke-width="2"/>
+<text x="465.0" y="324" text-anchor="middle" font-size="13" font-weight="700">Edge node · PostgreSQL · edge_a</text>
+<rect x="40" y="430" width="850" height="320" rx="10" fill="#fff" stroke="#7a8190" stroke-width="2"/>
+<text x="465.0" y="454" text-anchor="middle" font-size="18" font-weight="700">Factory B · Kouvola · bottling chain</text>
+<rect x="60" y="500" width="190" height="90" rx="10" fill="#e8eefc" stroke="#3558a6" stroke-width="2"/>
+<text x="155.0" y="524" text-anchor="middle" font-size="16" font-weight="700">B-L1</text>
+<text x="155.0" y="544" text-anchor="middle" font-size="13" fill="#333">Blow moulding</text>
+<rect x="335" y="500" width="190" height="90" rx="10" fill="#e8eefc" stroke="#3558a6" stroke-width="2"/>
+<text x="430.0" y="524" text-anchor="middle" font-size="16" font-weight="700">B-L2</text>
+<text x="430.0" y="544" text-anchor="middle" font-size="13" fill="#333">Filling and capping</text>
+<rect x="610" y="500" width="190" height="90" rx="10" fill="#e8eefc" stroke="#3558a6" stroke-width="2"/>
+<text x="705.0" y="524" text-anchor="middle" font-size="16" font-weight="700">B-L3</text>
+<text x="705.0" y="544" text-anchor="middle" font-size="13" fill="#333">Labelling and packing</text>
+<line x1="250" y1="545" x2="335" y2="545" stroke="#111" stroke-width="2"/>
+<polygon points="335,545 324.0,539.0 324.0,551.0" fill="#111"/>
+<text x="292.5" y="536" text-anchor="middle" font-size="11" fill="#111">bottles</text>
+<line x1="525" y1="545" x2="610" y2="545" stroke="#111" stroke-width="2"/>
+<polygon points="610,545 599.0,539.0 599.0,551.0" fill="#111"/>
+<text x="567.5" y="536" text-anchor="middle" font-size="11" fill="#111">filled bottles</text>
+<rect x="60" y="640" width="810" height="40" rx="10" fill="#fff7e0" stroke="#c98a00" stroke-width="2"/>
+<text x="465.0" y="664" text-anchor="middle" font-size="13" font-weight="700">Edge node · PostgreSQL · edge_b</text>
+<rect x="960" y="80" width="500" height="430" rx="10" fill="#e6f2fb" stroke="#2b6fa3" stroke-width="2"/>
+<text x="1210.0" y="104" text-anchor="middle" font-size="18" font-weight="700">Central cluster · head office</text>
+<text x="1000" y="140" font-size="14" fill="#1f3b52">Master data (versioned): factories, lines,</text>
+<text x="1000" y="166" font-size="14" fill="#1f3b52">products, sensors, dependencies, thresholds</text>
+<text x="1000" y="192" font-size="14" fill="#1f3b52">count_event, partitioned by month</text>
+<text x="1000" y="218" font-size="14" fill="#1f3b52">stoppage copies (read-only)</text>
+<text x="1000" y="244" font-size="14" fill="#1f3b52">sync_state: last sequence stored per edge</text>
+<text x="1000" y="270" font-size="14" fill="#1f3b52">users, roles and audit log</text>
+<line x1="870" y1="312" x2="960" y2="220" stroke="#2b6fa3" stroke-width="2"/>
+<polygon points="960,220 948.0,223.7 956.6,232.1" fill="#2b6fa3"/>
+<text x="905" y="255" text-anchor="middle" font-size="11" fill="#2b6fa3">counts + stoppages</text>
+<line x1="960" y1="300" x2="870" y2="335" stroke="#7a8190" stroke-width="2" stroke-dasharray="7 5"/>
+<polygon points="870,335 882.4,336.6 878.1,325.4" fill="#7a8190"/>
+<text x="915" y="330" text-anchor="middle" font-size="11" fill="#7a8190">master data down</text>
+<line x1="810" y1="640" x2="960" y2="470" stroke="#2b6fa3" stroke-width="2"/>
+<polygon points="960,470 948.2,474.3 957.2,482.2" fill="#2b6fa3"/>
+<text x="890" y="560" text-anchor="middle" font-size="11" fill="#2b6fa3">counts + stoppages</text>
+<line x1="960" y1="490" x2="810" y2="665" stroke="#7a8190" stroke-width="2" stroke-dasharray="7 5"/>
+<polygon points="810,665 821.7,660.6 812.6,652.7" fill="#7a8190"/>
+<rect x="960" y="545" width="240" height="70" rx="10" fill="#fff" stroke="#7a8190" stroke-width="2"/>
+<text x="1080.0" y="569" text-anchor="middle" font-size="15" font-weight="700">Company analyst</text>
+<text x="1080.0" y="589" text-anchor="middle" font-size="13" fill="#333">cross-factory report</text>
+<rect x="1220" y="545" width="240" height="70" rx="10" fill="#fff" stroke="#7a8190" stroke-width="2"/>
+<text x="1340.0" y="569" text-anchor="middle" font-size="15" font-weight="700">Plant manager</text>
+<text x="1340.0" y="589" text-anchor="middle" font-size="13" fill="#333">thresholds per factory</text>
+<rect x="960" y="630" width="240" height="70" rx="10" fill="#fff" stroke="#7a8190" stroke-width="2"/>
+<text x="1080.0" y="654" text-anchor="middle" font-size="15" font-weight="700">Administrator</text>
+<text x="1080.0" y="674" text-anchor="middle" font-size="13" fill="#333">sync health · outages</text>
+<rect x="1220" y="630" width="240" height="70" rx="10" fill="#fff" stroke="#7a8190" stroke-width="2"/>
+<text x="1340.0" y="654" text-anchor="middle" font-size="15" font-weight="700">Line operator</text>
+<text x="1340.0" y="674" text-anchor="middle" font-size="13" fill="#333">one line · stoppages</text>
+<text x="1080" y="735" text-anchor="middle" font-size="12" fill="#444">Users sign in by role. Each sees only its scope.</text>
+</svg>
