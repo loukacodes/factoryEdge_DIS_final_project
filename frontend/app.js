@@ -279,7 +279,11 @@ async function viewOverview() {
     const [lines, settings] = await Promise.all([api(`/api/factories/${fid}/lines`), api(`/api/factories/${fid}/settings`)]);
     const byId = Object.fromEntries(settings.map((s) => [s.line_id, s]));
     $("#app").innerHTML = `
-      <h2>Factory overview · ${esc(fid)}</h2>
+      <div class="row" style="justify-content:space-between">
+        <h2>Factory overview · ${esc(fid)}</h2>
+        <div class="row"><span class="muted" id="countdown"></span>
+          <button class="secondary" id="refreshNow">Refresh now</button></div>
+      </div>
       <div class="card">
         <table>
           <thead><tr><th>Line</th><th>Product</th><th>Status</th><th>Today</th><th>Rate (units/min)</th>
@@ -289,9 +293,9 @@ async function viewOverview() {
             return `<tr>
               <td><b>${esc(l.line_id)}</b> ${esc(l.name)}<br><span class="muted">${esc(l.description.slice(0, 90))}…</span></td>
               <td>${esc(l.product_code)}</td>
-              <td>${l.status === "RUNNING" ? '<span class="pill run">RUNNING</span>' : '<span class="pill idle">IDLE</span>'}</td>
-              <td>${fmt(l.today)}</td>
-              <td>${fmt(l.rate_per_min, 2)}</td>
+              <td id="st-${l.line_id}">${statusPill(l.status)}</td>
+              <td id="today-${l.line_id}">${fmt(l.today)}</td>
+              <td id="rate-${l.line_id}">${fmt(l.rate_per_min, 2)}</td>
               <td><input class="small" id="thr-${l.line_id}" type="number" step="0.01" min="0.01" value="${s.alert_threshold_per_min}"></td>
               <td><input class="small" id="hold-${l.line_id}" type="number" min="1" max="120" value="${s.alert_hold_minutes}"></td>
               <td><button data-line="${l.line_id}" data-version="${s.version}">Save</button>
@@ -300,6 +304,7 @@ async function viewOverview() {
         </table>
         <p class="muted">Thresholds are saved at the centre with a version check. The edge receives them on the next sync. Your version is shown in the save request.</p>
       </div>`;
+    $("#refreshNow").onclick = () => { liveRefresh(); tick = LIVE_EVERY; };
     document.querySelectorAll("button[data-line]").forEach((btn) => btn.onclick = async () => {
       const lineId = btn.dataset.line;
       const res = $(`#res-${lineId}`);
@@ -317,7 +322,32 @@ async function viewOverview() {
       }
     });
   };
-  every(4000, draw);
+  // Full draw once (sign-in and after each save). Between draws only the live columns are refreshed,
+  // so values the manager is typing in the threshold inputs are never overwritten.
+  const LIVE_EVERY = 4;
+  let tick = LIVE_EVERY;
+  const liveRefresh = async () => {
+    try {
+      const lines = await api(`/api/factories/${fid}/lines`);
+      for (const l of lines) {
+        $(`#st-${l.line_id}`).innerHTML = statusPill(l.status);
+        $(`#today-${l.line_id}`).textContent = fmt(l.today);
+        $(`#rate-${l.line_id}`).textContent = fmt(l.rate_per_min, 2);
+      }
+      $("#countdown").dataset.updated = new Date().toLocaleTimeString();
+    } catch (e) { $("#countdown").textContent = e.message; }
+  };
+  const updateCountdown = () => { const c = $("#countdown"); if (c) c.textContent = `Live figures update in ${tick} s · last ${c.dataset.updated || "–"}`; };
+  every(1000, () => {
+    tick -= 1;
+    if (tick <= 0) { tick = LIVE_EVERY; liveRefresh(); }
+    updateCountdown();
+  });
+  draw();
+}
+
+function statusPill(status) {
+  return status === "RUNNING" ? '<span class="pill run">RUNNING</span>' : '<span class="pill idle">IDLE</span>';
 }
 
 // ---------- 3. company analyst ------------------------------------------------
@@ -371,7 +401,7 @@ async function viewReport() {
         <tbody>${d.lines.map((l) => `<tr>
           <td><b>${esc(l.line_id)}</b> ${esc(l.name)}</td><td>${esc(l.factory_id)}</td><td>${esc(l.product_code || "")}</td>
           <td>${fmt(l.units)}</td>
-          <td><div class="share"><div class="share-fill" style="width:${l.share_pct}%"></div><span>${l.share_pct} %</span></div></td></tr>`).join("")}</tbody></table>`;
+          <td><div class="share"><div class="share-track"><div class="share-fill" style="width:${l.share_pct}%"></div></div><span class="share-label">${l.share_pct} %</span></div></td></tr>`).join("")}</tbody></table>`;
     } catch (e) { $("#rep").innerHTML = `<div class="error">${esc(e.message)}</div>`; }
   };
   $("#run").onclick = run;
