@@ -13,7 +13,6 @@ Blue arrows carry counts and stoppages up to head office; grey dashed arrows car
 ## Run it
 
 ```bash
-cd prototype
 docker compose up -d --build        # builds the app, starts 3 databases, seeds ~460k mock events
 open http://localhost:8000          # sign in with a demo account
 ```
